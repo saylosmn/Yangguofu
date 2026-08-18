@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "@/App.css";
 import { Toaster } from "@/components/ui/sonner";
 import { LangProvider } from "@/i18n";
@@ -11,6 +12,7 @@ import Reviews from "@/components/landing/Reviews";
 import Booking from "@/components/landing/Booking";
 import Location from "@/components/landing/Location";
 import StickyBar from "@/components/landing/StickyBar";
+import Admin from "@/pages/Admin";
 
 export const scrollToId = (id) => {
   if (window.__lenis) {
@@ -20,7 +22,7 @@ export const scrollToId = (id) => {
   }
 };
 
-function App() {
+function Landing() {
   useEffect(() => {
     const lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
     window.__lenis = lenis;
@@ -38,20 +40,31 @@ function App() {
   }, []);
 
   return (
+    <div className="App bg-bone text-[#1A1A1A]">
+      <main className="pb-20">
+        <Hero />
+        <Marquee />
+        <Manifesto />
+        <Menu />
+        <Reviews />
+        <Booking />
+        <Location />
+      </main>
+      <StickyBar />
+    </div>
+  );
+}
+
+function App() {
+  return (
     <LangProvider>
-      <div className="App bg-bone text-[#1A1A1A]">
-        <main className="pb-20">
-          <Hero />
-          <Marquee />
-          <Manifesto />
-          <Menu />
-          <Reviews />
-          <Booking />
-          <Location />
-        </main>
-        <StickyBar />
-        <Toaster position="top-center" />
-      </div>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Landing />} />
+          <Route path="/admin" element={<Admin />} />
+        </Routes>
+      </BrowserRouter>
+      <Toaster position="top-center" />
     </LangProvider>
   );
 }

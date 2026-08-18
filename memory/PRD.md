@@ -24,6 +24,8 @@ Build an Awwwards-level landing page for Yangguofu Malatang (杨国福麻辣烫)
 
 - Live Google Maps embed (Aug 18, 2026): interactive map pinned at WV7P+XH Peace Avenue in the Find Us section, grayscale-to-color on hover, no API key needed
 - Test pre-orders cleared (Aug 18, 2026): all 6 test/junk entries removed, order list starts at zero
+- Orders admin page (Aug 18, 2026): /admin with JWT httpOnly-cookie auth (bcrypt, brute-force lockout 5 tries/15 min), GET /api/preorders now requires auth. Owner login: owner@yangguofu.mn / YGF-Malatang-2026 (seeded from .env, in test_credentials.md). Dashboard lists orders with tap-to-call phone, refresh, sign out. Verified: 401 unauth, 401 bad password, login + authed list + browser login flow all pass
+- CORS_ORIGINS now pinned to the frontend URL (was *) for credentialed cookies
 
 ## Backlog
 - P1: Real menu photos and exact item prices from the owner; real opening hours detail (only "closes 10 PM" known)

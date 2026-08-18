@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter
+from fastapi import FastAPI, APIRouter, Request, Response, HTTPException, Depends
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -11,10 +11,12 @@ import uuid
 import re
 import ipaddress
 import httpx
+import bcrypt
+import jwt
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlparse
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 
 
 ROOT_DIR = Path(__file__).parent
@@ -149,6 +151,101 @@ def preorder_email_html(order) -> str:
     )
 
 
+# --- Admin auth (single owner account, JWT in httpOnly cookie) ---
+JWT_ALGORITHM = "HS256"
+ADMIN_EMAIL = os.environ["ADMIN_EMAIL"].lower()
+ADMIN_PASSWORD = os.environ["ADMIN_PASSWORD"]
+
+
+def hash_password(password: str) -> str:
+    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+
+
+def verify_password(plain: str, hashed: str) -> bool:
+    return bcrypt.checkpw(plain.encode("utf-8"), hashed.encode("utf-8"))
+
+
+def create_access_token(user_id: str) -> str:
+    payload = {"sub": user_id, "type": "access",
+               "exp": datetime.now(timezone.utc) + timedelta(days=7)}
+    return jwt.encode(payload, os.environ["JWT_SECRET"], algorithm=JWT_ALGORITHM)
+
+
+async def get_current_admin(request: Request):
+    token = request.cookies.get("access_token")
+    if not token:
+        auth = request.headers.get("Authorization", "")
+        if auth.startswith("Bearer "):
+            token = auth[7:]
+    if not token:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    try:
+        payload = jwt.decode(token, os.environ["JWT_SECRET"], algorithms=[JWT_ALGORITHM])
+    except jwt.InvalidTokenError:
+        raise HTTPException(status_code=401, detail="Invalid or expired token")
+    user = await db.users.find_one({"user_id": payload["sub"]}, {"_id": 0})
+    if not user or user.get("role") != "admin":
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    user.pop("password_hash", None)
+    return user
+
+
+class LoginInput(BaseModel):
+    email: str
+    password: str
+
+
+@api_router.post("/auth/login")
+async def login(input: LoginInput, request: Request, response: Response):
+    identifier = f"{request.client.host}:{input.email.lower()}"
+    attempts = await db.login_attempts.find_one({"identifier": identifier})
+    if attempts and attempts.get("count", 0) >= 5:
+        locked_until = attempts.get("locked_until")
+        if locked_until and datetime.fromisoformat(locked_until) > datetime.now(timezone.utc):
+            raise HTTPException(status_code=429, detail="Too many attempts. Try again in 15 minutes.")
+    user = await db.users.find_one({"email": input.email.lower()})
+    if not user or not verify_password(input.password, user["password_hash"]):
+        await db.login_attempts.update_one(
+            {"identifier": identifier},
+            {"$inc": {"count": 1},
+             "$set": {"locked_until": (datetime.now(timezone.utc) + timedelta(minutes=15)).isoformat()}},
+            upsert=True,
+        )
+        raise HTTPException(status_code=401, detail="Invalid email or password")
+    await db.login_attempts.delete_one({"identifier": identifier})
+    token = create_access_token(user["user_id"])
+    response.set_cookie(key="access_token", value=token, httponly=True, secure=True,
+                        samesite="lax", max_age=7 * 24 * 3600, path="/")
+    return {"email": user["email"], "role": user["role"]}
+
+
+@api_router.post("/auth/logout")
+async def logout(response: Response):
+    response.delete_cookie("access_token", path="/")
+    return {"status": "ok"}
+
+
+@api_router.get("/auth/me")
+async def auth_me(admin=Depends(get_current_admin)):
+    return admin
+
+
+@app.on_event("startup")
+async def seed_admin():
+    await db.users.create_index("email", unique=True)
+    await db.login_attempts.create_index("identifier")
+    existing = await db.users.find_one({"email": ADMIN_EMAIL})
+    if not existing:
+        await db.users.insert_one({
+            "user_id": "admin", "email": ADMIN_EMAIL, "name": "Owner", "role": "admin",
+            "password_hash": hash_password(ADMIN_PASSWORD),
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        })
+    elif not verify_password(ADMIN_PASSWORD, existing["password_hash"]):
+        await db.users.update_one({"email": ADMIN_EMAIL},
+                                  {"$set": {"password_hash": hash_password(ADMIN_PASSWORD)}})
+
+
 class PreorderCreate(BaseModel):
     name: str = Field(min_length=1, max_length=80)
     phone: str = Field(min_length=6, max_length=30)
@@ -189,7 +286,7 @@ async def create_preorder(input: PreorderCreate):
 
 
 @api_router.get("/preorders", response_model=List[Preorder])
-async def list_preorders():
+async def list_preorders(admin=Depends(get_current_admin)):
     docs = await db.preorders.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
     for d in docs:
         if isinstance(d.get('created_at'), str):
