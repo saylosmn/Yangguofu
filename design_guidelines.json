@@ -1,0 +1,85 @@
+{
+  "theme": "Editorial Luxury & High-Contrast (Malatang Art)",
+  "colors": {
+    "background": "#F9F6F0",
+    "surface": "#FFFFFF",
+    "surfaceDark": "#0C0C0C",
+    "primary": "#C32A2A",
+    "primaryHover": "#9F2020",
+    "text": "#1A1A1A",
+    "textLight": "#F9F6F0",
+    "textMuted": "#666666",
+    "border": "#E5E5E5",
+    "borderDark": "#333333"
+  },
+  "typography": {
+    "headings": "'Cormorant Garamond', serif",
+    "subheadings": "'Cabinet Grotesk', sans-serif",
+    "body": "'Inter', sans-serif",
+    "rules": "Use large serif headings (text-5xl to text-7xl for hero) with tight letter spacing (-tracking-wider/tighter). Generous line height for body (leading-relaxed). Use Roman numerals for the manifesto chapters. Avoid generic bolding; use font-light or font-black for tension.",
+    "fonts_to_import": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap (Note: If Cabinet Grotesk is unavailable, use 'Playfair Display' or stick to Inter for subheadings)"
+  },
+  "layouts": {
+    "hero": "100vh full-screen section. Immersive background image with parallax effect via Framer Motion. Dark overlay (bg-black/40). Text should be a kinetic masked line-by-line reveal using Framer Motion. Typography should be massive, elegant Serif.",
+    "manifesto": "The Malatang Ritual. Asymmetric grid. Left column: Sticky large Roman numerals (I, II, III). Right column: Content (The Pick, The Broth, The Scale) scrolling past. Lots of negative space (py-32).",
+    "marquee": "Slow, organic editorial ribbon. Pale background (bg-[#F9F6F0]) with dark text. Use react-fast-marquee. Text: 'YANGGUOFU MALATANG • BEST SOUP IN UB • AUTHENTIC CHINESE •'. Font: Serif, text-2xl, tracking-widest.",
+    "menu_pricing": "Service stat strip pattern. Clean, brutalist tabular layout or a single-row flex layout. Emphasize '₮20,000–30,000 per person'.",
+    "reviews": "Large typography quotes. High contrast. 5.0 Rating from 14 Google Reviews prominent. Focus on quotes: 'Best Malatang soup in UB' (yangao), 'So nice service' (Odkhuu Odkhuu).",
+    "booking": "Clean, brutalist booking/pre-order form embedded into the page (no modal). Flat inputs, 1px border, stark high-contrast submit button.",
+    "location": "Hours (Daily until 10 PM) and Location (Peace Avenue, BGD - 2 khoroo) details presented in a Swiss grid. Map link CTA.",
+    "sticky_bar": "Fixed bottom-0, w-full glassmorphism bar (backdrop-blur-xl bg-white/70 or bg-black/70). Contains highly visible buttons: Call 9449 1913, WhatsApp, Directions."
+  },
+  "motion": {
+    "scrolling": "MUST use 'lenis' for smooth scrolling. This adds the premium weight and momentum to the page.",
+    "reveals": "Framer Motion for scroll-triggered entrance animations. Use 'clip-path' or 'y' transforms with 'overflow-hidden' wrappers for the masked text reveal.",
+    "parallax": "Subtle image parallax using Framer Motion useScroll and useTransform for the hero image and perhaps one mid-page image."
+  },
+  "components": {
+    "buttons": "Sharp corners or completely pill-shaped. Flat colors, no soft shadows. Hover states must be distinct (e.g., bg-primary hover:bg-primaryHover text-white).",
+    "inputs": "Shadcn UI Input/Select customized: h-12, rounded-none, border-black/20 focus:border-black, bg-transparent.",
+    "glassmorphism": "For the sticky bar: backdrop-blur-xl bg-white/70 with 1px border-t border-black/10."
+  },
+  "media": {
+    "image_urls": {
+      "hero": {
+        "url": "https://images.pexels.com/photos/10672908/pexels-photo-10672908.jpeg",
+        "description": "Sichuan hotpot bowl with lotus roots and spicy broth. Use for the immersive hero background."
+      },
+      "ingredients": {
+        "url": "https://images.pexels.com/photos/5491285/pexels-photo-5491285.jpeg",
+        "description": "Fresh vegetables and ingredients on a wooden board. Use for the 'The Pick' manifesto section."
+      },
+      "interior": {
+        "url": "https://images.pexels.com/photos/8863183/pexels-photo-8863183.jpeg",
+        "description": "Night street view of illuminated Chinese restaurant. Use for the Location/Footer section."
+      },
+      "bowl": {
+        "url": "https://images.unsplash.com/photo-1554196967-97a8602084d9?crop=entropy&cs=srgb&fm=jpg",
+        "description": "Round white-and-blue bowl with foods. Use for 'The Broth' manifesto section."
+      }
+    }
+  },
+  "accessibility": {
+    "rules": "Ensure all text meets 4.5:1 contrast. Hover states must explicitly change text color or background. All interactive elements must include a data-testid attribute (e.g., data-testid='call-button')."
+  },
+  "instructions_to_main_agent": [
+    "Install dependencies: framer-motion, @studio-freight/react-lenis (or lenis), react-fast-marquee, lucide-react, clsx, tailwind-merge.",
+    "Set up the global font imports in index.css (Cormorant Garamond and Inter).",
+    "Build a custom HTML/Tailwind layout (do not rely on Shadcn Card/Section components for layout structure).",
+    "Implement the 'lenis' smooth scrolling provider at the root level of the app.",
+    "Create the Hero section with a fixed/sticky background image and `z-index` layering. Use Framer Motion to reveal the H1 line-by-line (staggered children wrapped in overflow-hidden).",
+    "For the Manifesto section, use a CSS Grid (grid-cols-1 md:grid-cols-12). Left side (col-span-4) sticky, right side (col-span-8) scrolls.",
+    "Add the Editorial Marquee just below the Hero or above the Footer.",
+    "Implement the Sticky Bottom Contact Bar with z-50 so it overlays content.",
+    "Customize Shadcn form components to match the brutalist/elegant aesthetic (remove standard ring shadows, use sharp borders).",
+    "Ensure generous spacing: use py-24 or py-32 for section padding."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations.",
+    "Do not use universal transition: all. Target specific properties.",
+    "Do not center align the App container in CSS.",
+    "Never use placeholder image URLs. Use the provided image URLs.",
+    "Always add data-testid attributes to buttons, forms, and key links for testing."
+  ]
+}

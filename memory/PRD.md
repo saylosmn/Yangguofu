@@ -1,0 +1,31 @@
+# Yangguofu Malatang — Landing Page PRD
+
+## Original Problem Statement
+Build an Awwwards-level landing page for Yangguofu Malatang (杨国福麻辣烫), a Chinese malatang restaurant at Peace Avenue, BGD-2 khoroo, Ulaanbaatar 16050. Facts from Google listing: 5.0 rating (14 reviews), ₮20,000–30,000/person, open daily till 10 PM, phone 9449 1913, takeaway available. Real reviews: "Best Malatang soup in UB" (yangao), "So nice service" (Odkhuu Odkhuu), "So cheap and delicious" (tenuun shoovdor). Required: kinetic hero with masked line-by-line reveal, numbered manifesto chapters, editorial marquee, framer-motion reveals, lenis smooth scroll, parallax hero.
+
+## Business Answers (user selected all options)
+- Goal: enquiries + search presence + menu/prices + review trust
+- Audience: mix — office workers, students, tourists/expats, Chinese food lovers
+- Service: one shop, Peace Avenue, Ulaanbaatar (dine-in + takeaway)
+- Differentiator: "Best malatang soup in UB" + 5.0 (14 reviews)
+- Contact: call 9449 1913, pre-order form, WhatsApp, directions — ALL wired in
+
+## Architecture
+- Frontend: React + Tailwind + framer-motion + lenis + react-fast-marquee. Components in /app/frontend/src/components/landing/ (Hero, Marquee, Manifesto, Menu, Reviews, Booking, Location, StickyBar)
+- Backend: FastAPI, /api/preorders POST + GET, MongoDB (preorders collection)
+- Design: /app/design_guidelines.json — Editorial Luxury (bone white #F9F6F0, void #0C0C0C, chili #C32A2A, Cormorant Garamond + Inter)
+
+## Implemented (Aug 18, 2026)
+- Full landing page: parallax kinetic hero, editorial marquee, 3-chapter manifesto (I The Pick, II The Broth, III The Scale), menu/pricing stat strip, real review showcase, brutalist pre-order form, location/hours grid with maps link, sticky glass contact bar (Call / WhatsApp / Pre-order / Directions)
+- Pre-order API storing to MongoDB with toast confirmation
+- Verified: backend curl (POST + GET preorders), browser form submission e2e, hero/mid/bottom screenshots
+
+## Backlog
+- P1: Real menu photos and exact item prices from the owner; real opening hours detail (only "closes 10 PM" known)
+- P1: Mongolian language toggle (audience is UB locals)
+- P2: Admin view for incoming pre-orders (/api/preorders GET exists, no UI)
+- P2: SEO meta/OG tags, Google Maps embed
+- P2: Email/SMS notification to owner on new pre-order
+
+## Test Credentials
+No auth in this app. See /app/memory/test_credentials.md.
