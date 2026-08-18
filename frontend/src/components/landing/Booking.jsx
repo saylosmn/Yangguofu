@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import axios from "axios";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
+import { useLang } from "@/i18n";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -10,6 +11,7 @@ const inputCls =
   "h-12 w-full rounded-none border border-black/20 bg-transparent px-4 text-sm outline-none transition-colors duration-300 focus:border-void placeholder:text-[#999]";
 
 export default function Booking() {
+  const { t } = useLang();
   const [form, setForm] = useState({
     name: "",
     phone: "",
@@ -25,16 +27,16 @@ export default function Booking() {
   const submit = async (e) => {
     e.preventDefault();
     if (!form.name.trim() || !form.phone.trim()) {
-      toast.error("Please add your name and phone number.");
+      toast.error(t.booking.toastInvalid);
       return;
     }
     setSending(true);
     try {
       await axios.post(`${API}/preorders`, { ...form, guests: Number(form.guests) || 1 });
-      toast.success("Order received! We'll call you to confirm.");
+      toast.success(t.booking.toastSuccess);
       setForm({ name: "", phone: "", order_type: "takeaway", guests: 1, time: "", note: "" });
     } catch {
-      toast.error("Something went wrong — please call 9449 1913 instead.");
+      toast.error(t.booking.toastError);
     } finally {
       setSending(false);
     }
@@ -50,19 +52,18 @@ export default function Booking() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.9 }}
           >
-            <p className="mb-4 text-xs tracking-[0.35em] text-chili uppercase">Pre-order & Book</p>
+            <p className="mb-4 text-xs tracking-[0.35em] text-chili uppercase">{t.booking.eyebrow}</p>
             <h2 className="font-serif text-4xl font-light leading-tight tracking-tight md:text-6xl">
-              Skip the wait.
+              {t.booking.h2a}
               <br />
-              <em className="not-italic font-semibold text-chili">We’ll have it ready.</em>
+              <em className="not-italic font-semibold text-chili">{t.booking.h2b}</em>
             </h2>
             <p className="mt-8 max-w-md text-sm leading-relaxed text-[#555]">
-              Tell us when you're coming or when you'd like to pick up. We'll
-              confirm by phone — or just call us directly at{" "}
+              {t.booking.bodyA}
               <a href="tel:94491913" className="text-chili underline-offset-4 hover:underline" data-testid="booking-call-link">
                 9449 1913
               </a>
-              .
+              {t.booking.bodyB}
             </p>
           </motion.div>
         </div>
@@ -79,14 +80,14 @@ export default function Booking() {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <input
               className={inputCls}
-              placeholder="Your name"
+              placeholder={t.booking.namePh}
               value={form.name}
               onChange={set("name")}
               data-testid="preorder-name-input"
             />
             <input
               className={inputCls}
-              placeholder="Phone number"
+              placeholder={t.booking.phonePh}
               value={form.phone}
               onChange={set("phone")}
               data-testid="preorder-phone-input"
@@ -94,17 +95,17 @@ export default function Booking() {
           </div>
 
           <div className="flex gap-px border border-black/20" data-testid="preorder-type-toggle">
-            {["takeaway", "dine-in"].map((t) => (
+            {["takeaway", "dine-in"].map((type) => (
               <button
-                key={t}
+                key={type}
                 type="button"
-                onClick={() => setForm((f) => ({ ...f, order_type: t }))}
-                data-testid={`preorder-type-${t}`}
+                onClick={() => setForm((f) => ({ ...f, order_type: type }))}
+                data-testid={`preorder-type-${type}`}
                 className={`h-12 flex-1 text-xs tracking-[0.25em] uppercase transition-colors duration-300 ${
-                  form.order_type === t ? "bg-void text-bone" : "bg-transparent text-[#555] hover:bg-black/5"
+                  form.order_type === type ? "bg-void text-bone" : "bg-transparent text-[#555] hover:bg-black/5"
                 }`}
               >
-                {t}
+                {t.booking.types[type]}
               </button>
             ))}
           </div>
@@ -115,7 +116,7 @@ export default function Booking() {
               type="number"
               min="1"
               max="30"
-              placeholder="Guests"
+              placeholder={t.booking.guestsPh}
               value={form.guests}
               onChange={set("guests")}
               data-testid="preorder-guests-input"
@@ -131,7 +132,7 @@ export default function Booking() {
 
           <textarea
             className={`${inputCls} h-28 py-3`}
-            placeholder="Anything else? (spice level, allergies...)"
+            placeholder={t.booking.notePh}
             value={form.note}
             onChange={set("note")}
             data-testid="preorder-note-input"
@@ -144,7 +145,7 @@ export default function Booking() {
             className="flex h-14 w-full items-center justify-center gap-2 bg-chili text-sm font-medium tracking-[0.25em] text-bone uppercase transition-colors duration-300 hover:bg-chiliDark disabled:opacity-60"
           >
             {sending && <Loader2 className="h-4 w-4 animate-spin" />}
-            {sending ? "Sending..." : "Send pre-order"}
+            {sending ? t.booking.sending : t.booking.submit}
           </button>
         </motion.form>
       </div>

@@ -1,7 +1,8 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Phone, Star, ArrowDown } from "lucide-react";
+import { Phone, Star, ArrowDown, Languages } from "lucide-react";
 import { scrollToId } from "@/App";
+import { useLang } from "@/i18n";
 
 const HERO_IMG =
   "https://images.pexels.com/photos/10672908/pexels-photo-10672908.jpeg?auto=compress&cs=tinysrgb&w=1920";
@@ -21,6 +22,7 @@ const MaskedLine = ({ children, delay = 0, className = "" }) => (
 
 export default function Hero() {
   const ref = useRef(null);
+  const { t, lang, setLang } = useLang();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -52,36 +54,46 @@ export default function Hero() {
           >
             Yangguofu <span className="text-chili">杨国福</span>
           </motion.div>
-          <motion.a
+          <motion.div
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.35 }}
-            href="tel:94491913"
-            data-testid="hero-call-link"
-            className="flex items-center gap-2 text-sm tracking-widest text-bone/90 transition-colors duration-300 hover:text-chili"
+            className="flex items-center gap-4"
           >
-            <Phone className="h-4 w-4" /> 9449 1913
-          </motion.a>
+            <button
+              onClick={() => setLang(lang === "mn" ? "en" : "mn")}
+              data-testid="lang-toggle"
+              className="flex items-center gap-1.5 border border-bone/30 px-3 py-1.5 text-xs tracking-[0.25em] text-bone/80 uppercase transition-colors duration-300 hover:border-bone hover:text-bone"
+            >
+              <Languages className="h-3.5 w-3.5" /> {lang === "mn" ? "EN" : "MN"}
+            </button>
+            <a
+              href="tel:94491913"
+              data-testid="hero-call-link"
+              className="flex items-center gap-2 text-sm tracking-widest text-bone/90 transition-colors duration-300 hover:text-chili"
+            >
+              <Phone className="h-4 w-4" /> 9449 1913
+            </a>
+          </motion.div>
         </header>
 
         <div className="flex flex-1 flex-col justify-end px-6 pb-24 md:px-12 md:pb-28">
           <MaskedLine delay={0.15}>
             <span className="mb-6 inline-flex items-center gap-2 border border-bone/30 px-4 py-2 text-xs tracking-[0.3em] text-bone/80 uppercase">
-              Malatang · Ulaanbaatar
+              {t.hero.badge}
             </span>
           </MaskedLine>
           <h1 className="font-serif font-light leading-[0.95] tracking-tight text-bone">
             <MaskedLine delay={0.3} className="text-5xl sm:text-7xl lg:text-8xl">
-              The best malatang
+              {t.hero.line1}
             </MaskedLine>
             <MaskedLine delay={0.45} className="text-5xl sm:text-7xl lg:text-8xl">
-              soup <em className="text-chili not-italic font-semibold">in UB.</em>
+              {t.hero.line2a}<em className="text-chili not-italic font-semibold">{t.hero.line2b}</em>
             </MaskedLine>
           </h1>
           <MaskedLine delay={0.65} className="mt-8 max-w-xl">
             <span className="block text-sm leading-relaxed text-bone/80 md:text-base">
-              Pick your ingredients, choose your broth, pay by weight. Authentic
-              Chinese malatang on Peace Avenue — dine in or take away.
+              {t.hero.sub}
             </span>
           </MaskedLine>
 
@@ -96,14 +108,14 @@ export default function Hero() {
               data-testid="hero-preorder-button"
               className="bg-chili px-8 py-4 text-sm font-medium tracking-widest text-bone uppercase transition-colors duration-300 hover:bg-chiliDark"
             >
-              Pre-order now
+              {t.hero.preorder}
             </button>
             <a
               href="tel:94491913"
               data-testid="hero-call-button"
               className="flex items-center gap-2 border border-bone/40 px-8 py-4 text-sm tracking-widest text-bone uppercase transition-colors duration-300 hover:border-bone hover:bg-bone hover:text-void"
             >
-              <Phone className="h-4 w-4" /> Call 9449 1913
+              <Phone className="h-4 w-4" /> {t.hero.call}
             </a>
           </motion.div>
 
@@ -118,11 +130,11 @@ export default function Hero() {
               {[...Array(5)].map((_, i) => (
                 <Star key={i} className="h-3.5 w-3.5 fill-chili text-chili" />
               ))}
-              <span className="ml-2">5.0 · 14 Google reviews</span>
+              <span className="ml-2">{t.hero.reviews}</span>
             </span>
-            <span>₮20,000–30,000 per person</span>
+            <span>{t.hero.price}</span>
             <span className="hidden items-center gap-2 md:flex">
-              <ArrowDown className="h-3.5 w-3.5 animate-bounce" /> Scroll
+              <ArrowDown className="h-3.5 w-3.5 animate-bounce" /> {t.hero.scroll}
             </span>
           </motion.div>
         </div>

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 import "@/App.css";
 import { Toaster } from "@/components/ui/sonner";
+import { LangProvider } from "@/i18n";
 import Hero from "@/components/landing/Hero";
 import Marquee from "@/components/landing/Marquee";
 import Manifesto from "@/components/landing/Manifesto";
@@ -37,19 +38,21 @@ function App() {
   }, []);
 
   return (
-    <div className="App bg-bone text-[#1A1A1A]">
-      <main className="pb-20">
-        <Hero />
-        <Marquee />
-        <Manifesto />
-        <Menu />
-        <Reviews />
-        <Booking />
-        <Location />
-      </main>
-      <StickyBar />
-      <Toaster position="top-center" />
-    </div>
+    <LangProvider>
+      <div className="App bg-bone text-[#1A1A1A]">
+        <main className="pb-20">
+          <Hero />
+          <Marquee />
+          <Manifesto />
+          <Menu />
+          <Reviews />
+          <Booking />
+          <Location />
+        </main>
+        <StickyBar />
+        <Toaster position="top-center" />
+      </div>
+    </LangProvider>
   );
 }
 

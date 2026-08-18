@@ -18,11 +18,12 @@ Build an Awwwards-level landing page for Yangguofu Malatang (杨国福麻辣烫)
 ## Implemented (Aug 18, 2026)
 - Full landing page: parallax kinetic hero, editorial marquee, 3-chapter manifesto (I The Pick, II The Broth, III The Scale), menu/pricing stat strip, real review showcase, brutalist pre-order form, location/hours grid with maps link, sticky glass contact bar (Call / WhatsApp / Pre-order / Directions)
 - Pre-order API storing to MongoDB with toast confirmation
-- Verified: backend curl (POST + GET preorders), browser form submission e2e, hero/mid/bottom screenshots
+- MN/EN language toggle (Mongolian default for local guests, EN one-tap in hero header) via /app/frontend/src/i18n.jsx LangProvider; every section, form label, toast and the sticky bar translate
+- Verified: backend curl (POST + GET preorders), browser form submission e2e in EN and MN, language toggle both directions, screenshots of hero/form/footer
 
 ## Backlog
 - P1: Real menu photos and exact item prices from the owner; real opening hours detail (only "closes 10 PM" known)
-- P1: Mongolian language toggle (audience is UB locals)
+- P1: Have a native speaker review the Mongolian copy
 - P2: Admin view for incoming pre-orders (/api/preorders GET exists, no UI)
 - P2: SEO meta/OG tags, Google Maps embed
 - P2: Email/SMS notification to owner on new pre-order

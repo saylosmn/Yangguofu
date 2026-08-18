@@ -1,21 +1,11 @@
 import { motion } from "framer-motion";
 import { Flame, Clock, ShoppingBag, Star } from "lucide-react";
+import { useLang } from "@/i18n";
 
-const STATS = [
-  { icon: Star, label: "5.0 rated", sub: "14 Google reviews" },
-  { icon: Clock, label: "Open daily", sub: "until 10 PM" },
-  { icon: ShoppingBag, label: "Takeaway", sub: "ready to go" },
-  { icon: Flame, label: "Your spice", sub: "mild to numbing" },
-];
-
-const CATEGORIES = [
-  { name: "Broths", items: "Signature spicy · mild · ask in store for today's pots" },
-  { name: "Noodles", items: "Glass noodles · instant noodles · rice noodles" },
-  { name: "From the counter", items: "Seasonal vegetables · tofu · mushrooms · lotus root" },
-  { name: "Proteins", items: "Sliced meats · meatballs · fish tofu · sausages" },
-];
+const ICONS = [Star, Clock, ShoppingBag, Flame];
 
 export default function Menu() {
+  const { t } = useLang();
   return (
     <section data-testid="menu-section" className="bg-void px-6 py-24 text-bone md:px-12 md:py-36">
       <motion.p
@@ -25,7 +15,7 @@ export default function Menu() {
         transition={{ duration: 0.8 }}
         className="mb-4 text-xs tracking-[0.35em] text-chili uppercase"
       >
-        Menu & Prices
+        {t.menu.eyebrow}
       </motion.p>
       <motion.h2
         initial={{ opacity: 0, y: 24 }}
@@ -34,11 +24,13 @@ export default function Menu() {
         transition={{ duration: 0.9, delay: 0.1 }}
         className="mb-16 max-w-3xl font-serif text-4xl font-light leading-tight tracking-tight md:text-6xl"
       >
-        Build your bowl. Pay by weight.
+        {t.menu.h2}
       </motion.h2>
 
       <div className="grid grid-cols-2 gap-px border border-white/15 bg-white/15 md:grid-cols-4">
-        {STATS.map((s, i) => (
+        {t.menu.stats.map((s, i) => {
+          const Icon = ICONS[i];
+          return (
           <motion.div
             key={s.label}
             initial={{ opacity: 0, y: 20 }}
@@ -48,15 +40,16 @@ export default function Menu() {
             className="bg-void p-8"
             data-testid={`stat-${i}`}
           >
-            <s.icon className="mb-4 h-5 w-5 text-chili" />
+            <Icon className="mb-4 h-5 w-5 text-chili" />
             <p className="font-serif text-2xl">{s.label}</p>
             <p className="mt-1 text-xs tracking-widest text-bone/50 uppercase">{s.sub}</p>
           </motion.div>
-        ))}
+          );
+        })}
       </div>
 
       <div className="mt-16 divide-y divide-white/10 border-y border-white/10">
-        {CATEGORIES.map((c, i) => (
+        {t.menu.categories.map((c, i) => (
           <motion.div
             key={c.name}
             initial={{ opacity: 0, x: -24 }}
@@ -75,12 +68,11 @@ export default function Menu() {
       </div>
 
       <p className="mt-10 max-w-2xl text-sm leading-relaxed text-bone/50">
-        Everything is priced by weight — a full meal typically lands between
-        ₮20,000–30,000 per person. Call{" "}
+        {t.menu.noteA}
         <a href="tel:94491913" className="text-chili underline-offset-4 hover:underline" data-testid="menu-call-link">
           9449 1913
-        </a>{" "}
-        for today's selection.
+        </a>
+        {t.menu.noteB}
       </p>
     </section>
   );

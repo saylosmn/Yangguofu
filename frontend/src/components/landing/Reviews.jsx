@@ -1,13 +1,15 @@
 import { motion } from "framer-motion";
 import { Star } from "lucide-react";
+import { useLang } from "@/i18n";
 
 const REVIEWS = [
-  { quote: "So delicious. Best Malatang soup in UB.", author: "yangao", detail: "Dinner · Google review" },
-  { quote: "So nice service.", author: "Odkhuu Odkhuu", detail: "Google review" },
-  { quote: "So cheap and delicious.", author: "tenuun shoovdor", detail: "Google review" },
+  { quote: "So delicious. Best Malatang soup in UB.", author: "yangao" },
+  { quote: "So nice service.", author: "Odkhuu Odkhuu" },
+  { quote: "So cheap and delicious.", author: "tenuun shoovdor" },
 ];
 
 export default function Reviews() {
+  const { t } = useLang();
   return (
     <section data-testid="reviews-section" className="bg-bone px-6 py-24 md:px-12 md:py-36">
       <div className="grid grid-cols-1 gap-16 md:grid-cols-12">
@@ -28,7 +30,7 @@ export default function Reviews() {
                 ))}
               </div>
               <p className="mt-4 text-xs tracking-[0.3em] text-[#666] uppercase">
-                14 Google reviews · every one 5 stars
+                {t.reviews.caption}
               </p>
             </motion.div>
           </div>
@@ -49,7 +51,7 @@ export default function Reviews() {
                 “{r.quote}”
               </p>
               <footer className="mt-6 text-xs tracking-[0.25em] text-[#666] uppercase">
-                {r.author} — {r.detail}
+                {r.author} — {t.reviews.details[i]}
               </footer>
             </motion.blockquote>
           ))}
