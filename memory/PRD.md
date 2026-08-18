@@ -20,6 +20,7 @@ Build an Awwwards-level landing page for Yangguofu Malatang (杨国福麻辣烫)
 - Pre-order API storing to MongoDB with toast confirmation
 - MN/EN language toggle (Mongolian default for local guests, EN one-tap in hero header) via /app/frontend/src/i18n.jsx LangProvider; every section, form label, toast and the sticky bar translate
 - Verified: backend curl (POST + GET preorders), browser form submission e2e in EN and MN, language toggle both directions, screenshots of hero/form/footer
+- Owner email alerts (Aug 18, 2026): every new pre-order emails full order details to saylosmn@gmail.com via Emergent managed email (EMERGENT_EMAIL_KEY + EMAIL_FROM_NAME in backend/.env). Verified live: 202 Accepted, email id e3f716de. Email failure never blocks the customer order (try/except). SMS via Twilio NOT yet configured — owner skipped Twilio credentials; needs TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN / sender number to switch on
 
 ## Backlog
 - P1: Real menu photos and exact item prices from the owner; real opening hours detail (only "closes 10 PM" known)
