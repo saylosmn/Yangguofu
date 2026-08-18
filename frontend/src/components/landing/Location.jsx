@@ -3,8 +3,6 @@ import { MapPin, Clock, Phone, Navigation } from "lucide-react";
 import { useLang } from "@/i18n";
 
 const MAPS_URL = "https://maps.app.goo.gl/z47fVzxRwqkzDTq97";
-const INTERIOR_IMG =
-  "https://images.pexels.com/photos/8863183/pexels-photo-8863183.jpeg?auto=compress&cs=tinysrgb&w=1400";
 
 const ICONS = [MapPin, Clock, Phone, Navigation];
 
@@ -77,12 +75,15 @@ export default function Location() {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true, margin: "-80px" }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="overflow-hidden md:col-span-6"
+          className="overflow-hidden border border-white/15 md:col-span-6"
         >
-          <img
-            src={INTERIOR_IMG}
-            alt="Chinese restaurant street view at night"
-            className="h-full min-h-[320px] w-full object-cover"
+          <iframe
+            src="https://www.google.com/maps?q=WV7P%2BXH%20Ulaanbaatar&z=16&output=embed"
+            title="Yangguofu Malatang on the map — Peace Avenue, Ulaanbaatar"
+            data-testid="map-embed"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="h-full min-h-[380px] w-full grayscale transition-[filter] duration-500 hover:grayscale-0"
           />
         </motion.div>
       </div>

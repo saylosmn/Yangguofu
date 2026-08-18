@@ -22,6 +22,9 @@ Build an Awwwards-level landing page for Yangguofu Malatang (杨国福麻辣烫)
 - Verified: backend curl (POST + GET preorders), browser form submission e2e in EN and MN, language toggle both directions, screenshots of hero/form/footer
 - Owner email alerts (Aug 18, 2026): every new pre-order emails full order details to saylosmn@gmail.com via Emergent managed email (EMERGENT_EMAIL_KEY + EMAIL_FROM_NAME in backend/.env). Verified live: 202 Accepted, email id e3f716de. Email failure never blocks the customer order (try/except). SMS via Twilio NOT yet configured — owner skipped Twilio credentials; needs TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN / sender number to switch on
 
+- Live Google Maps embed (Aug 18, 2026): interactive map pinned at WV7P+XH Peace Avenue in the Find Us section, grayscale-to-color on hover, no API key needed
+- Test pre-orders cleared (Aug 18, 2026): all 6 test/junk entries removed, order list starts at zero
+
 ## Backlog
 - P1: Real menu photos and exact item prices from the owner; real opening hours detail (only "closes 10 PM" known)
 - P1: Have a native speaker review the Mongolian copy (self-review pass done Aug 18, 2026: fixed "халуunaыг" typo, "жинэлж"→"жинлэж", "халуун хачиртай"→"халуун цочроом", spice scale "зөөлнөөс хатуу"→"зөөлнөөс цочроом хүртэл")
