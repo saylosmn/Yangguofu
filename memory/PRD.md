@@ -23,7 +23,7 @@ Build an Awwwards-level landing page for Yangguofu Malatang (杨国福麻辣烫)
 
 ## Backlog
 - P1: Real menu photos and exact item prices from the owner; real opening hours detail (only "closes 10 PM" known)
-- P1: Have a native speaker review the Mongolian copy
+- P1: Have a native speaker review the Mongolian copy (self-review pass done Aug 18, 2026: fixed "халуunaыг" typo, "жинэлж"→"жинлэж", "халуун хачиртай"→"халуун цочроом", spice scale "зөөлнөөс хатуу"→"зөөлнөөс цочроом хүртэл")
 - P2: Admin view for incoming pre-orders (/api/preorders GET exists, no UI)
 - P2: SEO meta/OG tags, Google Maps embed
 - P2: Email/SMS notification to owner on new pre-order
