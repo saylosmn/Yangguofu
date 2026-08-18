@@ -24,7 +24,7 @@ Build an Awwwards-level landing page for Yangguofu Malatang (杨国福麻辣烫)
 
 - Live Google Maps embed (Aug 18, 2026): interactive map pinned at WV7P+XH Peace Avenue in the Find Us section, grayscale-to-color on hover, no API key needed
 - Test pre-orders cleared (Aug 18, 2026): all 6 test/junk entries removed, order list starts at zero
-- Orders admin page (Aug 18, 2026): /admin with JWT httpOnly-cookie auth (bcrypt, brute-force lockout 5 tries/15 min), GET /api/preorders now requires auth. Owner login: owner@yangguofu.mn / YGF-Malatang-2026 (seeded from .env, in test_credentials.md). Dashboard lists orders with tap-to-call phone, refresh, sign out. Verified: 401 unauth, 401 bad password, login + authed list + browser login flow all pass
+- Orders admin page (Aug 18, 2026): /admin with JWT httpOnly-cookie auth (bcrypt, brute-force lockout 5 tries/15 min), GET /api/preorders now requires auth. Owner credentials seeded from .env and stored in test_credentials.md (not committed to git). Dashboard lists orders with tap-to-call phone, refresh, sign out. Verified: 401 unauth, 401 bad password, login + authed list + browser login flow all pass
 - CORS_ORIGINS now pinned to the frontend URL (was *) for credentialed cookies
 - Order status workflow (Aug 18, 2026): orders carry status new → confirmed → done; PATCH /api/preorders/{id}/status (auth required), Confirm/Done buttons on each admin card with live badge. Verified: PATCH chain, 401 unauth, UI badge
 - Admin credentials changed by owner (Aug 18, 2026): login is now saylosmn7@gmail.com; old owner@yangguofu.mn account deleted. Verified: old login 401, new login + session OK
