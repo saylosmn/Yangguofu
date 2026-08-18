@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import axios from "axios";
 import { toast } from "sonner";
-import { Loader2, LogOut, RefreshCw, Phone, Inbox } from "lucide-react";
+import { Loader2, LogOut, RefreshCw, Phone, Inbox, Check, CheckCheck } from "lucide-react";
 
 const API = `${process.env.REACT_APP_BACKEND_URL}/api`;
 
@@ -10,6 +10,12 @@ const inputCls =
   "h-12 w-full rounded-none border border-black/20 bg-transparent px-4 text-sm outline-none transition-colors duration-300 focus:border-void placeholder:text-[#999]";
 
 const TYPE_LABEL = { takeaway: "Takeaway · Авч явах", "dine-in": "Dine-in · Сууж идэх" };
+
+const STATUS_STYLE = {
+  new: "border-white/25 text-bone/70",
+  confirmed: "border-chili bg-chili text-bone",
+  done: "border-white/10 bg-white/10 text-bone/50",
+};
 
 export default function Admin() {
   const [auth, setAuth] = useState(null);
@@ -65,6 +71,19 @@ export default function Admin() {
     await axios.post(`${API}/auth/logout`, {}, { withCredentials: true });
     setAuth(false);
     setOrders([]);
+  };
+
+  const setStatus = async (id, status) => {
+    try {
+      const { data } = await axios.patch(
+        `${API}/preorders/${id}/status`,
+        { status },
+        { withCredentials: true }
+      );
+      setOrders((prev) => prev.map((o) => (o.id === id ? data : o)));
+    } catch {
+      toast.error("Could not update the order.");
+    }
   };
 
   if (auth === null) {
@@ -175,10 +194,33 @@ export default function Admin() {
               <p>{TYPE_LABEL[o.order_type] || o.order_type}</p>
               <p className="mt-1">{o.guests} guest{o.guests > 1 ? "s" : ""}{o.time ? ` · ${o.time}` : ""}</p>
             </div>
-            <p className="text-sm italic text-bone/50 md:col-span-4">{o.note || "—"}</p>
-            <p className="text-xs tracking-widest text-bone/40 uppercase md:col-span-2 md:text-right">
-              {new Date(o.created_at).toLocaleString()}
-            </p>
+            <p className="text-sm italic text-bone/50 md:col-span-3">{o.note || "—"}</p>
+            <div className="flex flex-wrap items-center gap-3 md:col-span-3 md:justify-end" data-testid={`order-status-${i}`}>
+              <span className={`border px-3 py-1.5 text-[10px] tracking-[0.2em] uppercase ${STATUS_STYLE[o.status] || STATUS_STYLE.new}`}>
+                {o.status || "new"}
+              </span>
+              {(o.status || "new") === "new" && (
+                <button
+                  onClick={() => setStatus(o.id, "confirmed")}
+                  data-testid={`order-confirm-${i}`}
+                  className="flex items-center gap-1.5 bg-chili px-4 py-2 text-[10px] tracking-[0.2em] text-bone uppercase transition-colors duration-300 hover:bg-chiliDark"
+                >
+                  <Check className="h-3.5 w-3.5" /> Confirm
+                </button>
+              )}
+              {o.status === "confirmed" && (
+                <button
+                  onClick={() => setStatus(o.id, "done")}
+                  data-testid={`order-done-${i}`}
+                  className="flex items-center gap-1.5 border border-white/25 px-4 py-2 text-[10px] tracking-[0.2em] uppercase transition-colors duration-300 hover:border-bone"
+                >
+                  <CheckCheck className="h-3.5 w-3.5" /> Done
+                </button>
+              )}
+              <span className="text-[10px] tracking-widest text-bone/40 uppercase">
+                {new Date(o.created_at).toLocaleString()}
+              </span>
+            </div>
           </motion.div>
         ))}
       </div>

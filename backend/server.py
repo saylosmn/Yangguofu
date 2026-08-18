@@ -259,6 +259,7 @@ class Preorder(PreorderCreate):
     model_config = ConfigDict(extra="ignore")
 
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    status: str = "new"
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 
@@ -292,6 +293,23 @@ async def list_preorders(admin=Depends(get_current_admin)):
         if isinstance(d.get('created_at'), str):
             d['created_at'] = datetime.fromisoformat(d['created_at'])
     return docs
+
+
+class StatusUpdate(BaseModel):
+    status: str
+
+
+@api_router.patch("/preorders/{order_id}/status", response_model=Preorder)
+async def update_preorder_status(order_id: str, input: StatusUpdate, admin=Depends(get_current_admin)):
+    if input.status not in ("new", "confirmed", "done"):
+        raise HTTPException(status_code=400, detail="Invalid status")
+    result = await db.preorders.update_one({"id": order_id}, {"$set": {"status": input.status}})
+    if result.matched_count == 0:
+        raise HTTPException(status_code=404, detail="Order not found")
+    doc = await db.preorders.find_one({"id": order_id}, {"_id": 0})
+    if isinstance(doc.get('created_at'), str):
+        doc['created_at'] = datetime.fromisoformat(doc['created_at'])
+    return Preorder(**doc)
 
 
 app.include_router(api_router)
